@@ -8,6 +8,9 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import Header from '../components/Header'
+import { SmoothScrollProvider } from '../components/providers/SmoothScrollProvider'
+import { GridOverlay } from '../components/landing/GridOverlay'
+import { CustomCursor } from '../components/landing/CustomCursor'
 
 import { getLocale, shouldRedirect } from '@/paraglide/runtime'
 
@@ -32,7 +35,12 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'Sekkala - Precision Exam System',
+      },
+      {
+        name: 'description',
+        content:
+          'Revolutionizing educational assessment with cryptographic security and real-time analytics.',
       },
     ],
     links: [
@@ -52,20 +60,26 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
-        <Header />
-        {children}
-        <TanStackDevtools
-          config={{
-            position: 'bottom-right',
-          }}
-          plugins={[
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+      <body className="bg-charcoal text-off-white">
+        <SmoothScrollProvider>
+          <GridOverlay />
+          <CustomCursor />
+          <Header />
+          {children}
+          {import.meta.env.DEV && (
+            <TanStackDevtools
+              config={{
+                position: 'bottom-right',
+              }}
+              plugins={[
+                {
+                  name: 'Tanstack Router',
+                  render: <TanStackRouterDevtoolsPanel />,
+                },
+              ]}
+            />
+          )}
+        </SmoothScrollProvider>
         <Scripts />
       </body>
     </html>
