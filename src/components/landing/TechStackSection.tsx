@@ -1,129 +1,138 @@
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
+import * as m from '@/paraglide/messages'
 
 /**
- * TechStackSection Component
- * Infinite marquee of tech logos and vertical scrolling services list
+ * TechStackSection Component - "The Syllabus" (Features Timeline)
+ * Sticky Roman numerals with scrolling feature descriptions
+ * Creates textbook chapter-flipping effect
  */
 export default function TechStackSection() {
-  const techStack = [
-    'React',
-    'TypeScript',
-    'TailwindCSS',
-    'Vite',
-    'TanStack',
-    'Nitro',
-    'PostgreSQL',
-    'Redis',
-  ]
+  const sectionRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  })
 
-  const services = [
-    'Digital Exams',
-    'Identity Verification',
-    'Analytics Dashboard',
-    'Automated Grading',
-    'Real-time Proctoring',
-    'Question Bank Management',
+  // Map scroll progress to active feature (0-33% = I, 33-66% = II, 66-100% = III)
+  const activeFeature = useTransform(scrollYProgress, (progress) => {
+    if (progress < 0.33) return 0
+    if (progress < 0.66) return 1
+    return 2
+  })
+
+  const features = [
+    {
+      numeral: 'I.',
+      title: m.techstack_creation_title(),
+      description: m.techstack_creation_description(),
+      details: m.techstack_creation_details(),
+    },
+    {
+      numeral: 'II.',
+      title: m.techstack_distribution_title(),
+      description: m.techstack_distribution_description(),
+      details: m.techstack_distribution_details(),
+    },
+    {
+      numeral: 'III.',
+      title: m.techstack_analysis_title(),
+      description: m.techstack_analysis_description(),
+      details: m.techstack_analysis_details(),
+    },
   ]
 
   return (
-    <section className="relative bg-charcoal py-32 overflow-hidden">
-      {/* Section Title */}
-      <div className="px-4 md:px-8 mb-16">
-        <h2 className="text-5xl md:text-6xl font-bold text-off-white">
-          Built with Modern Technology
-        </h2>
-      </div>
-
-      {/* Horizontal Marquee */}
-      <div className="relative mb-24 overflow-hidden">
-        <div className="flex">
-          <motion.div
-            className="flex gap-16 pr-16"
-            animate={{ x: '-50%' }}
-            transition={{
-              duration: 30,
-              repeat: Infinity,
-              ease: 'linear',
-            }}
-          >
-            {/* Duplicate array for seamless loop */}
-            {[...techStack, ...techStack].map((tech, i) => (
-              <div
-                key={`${tech}-${i}`}
-                className="flex-shrink-0 text-6xl md:text-8xl font-bold text-off-white/20 uppercase tracking-tighter select-none hover:text-electric-blue/50 transition-colors duration-300"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  filter: 'grayscale(1)',
-                }}
-              >
-                {tech}
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Services List (Vertical Scroll) */}
-      <div className="px-4 md:px-8">
-        <div className="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-3xl font-bold text-off-white mb-8">
-              Our Services
-            </h3>
-            <motion.div
-              className="space-y-6"
-              animate={{ y: [0, -20, 0] }}
-              transition={{
-                duration: 40,
-                repeat: Infinity,
-                ease: 'linear',
-              }}
-            >
-              {services.map((service, i) => (
+    <section
+      ref={sectionRef}
+      className="relative bg-ink"
+      style={{ minHeight: '300vh' }}
+    >
+      {/* Sticky Container */}
+      <div className="sticky top-0 h-screen flex items-center">
+        <div className="w-full max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+          {/* Left: Sticky Roman Numerals */}
+          <div className="flex items-center justify-center md:justify-end">
+            <div>
+              {features.map((feature, index) => (
                 <motion.div
-                  key={service}
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.6 }}
-                  className="group relative py-4 border-b border-off-white/10 cursor-pointer"
+                  key={index}
+                  className="flex items-center justify-center transition-opacity duration-1200"
+                  style={{
+                    opacity: useTransform(scrollYProgress, (progress) => {
+                      const active =
+                        progress < 0.33 ? 0 : progress < 0.66 ? 1 : 2
+                      return active === index ? 1 : 0
+                    }),
+                  }}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xl md:text-2xl font-mono text-off-white uppercase tracking-wider group-hover:text-electric-blue transition-colors duration-300">
-                      {service}
-                    </span>
-                    <span className="text-sm text-off-white/40 group-hover:text-off-white/70 transition-colors duration-300">
-                      →
-                    </span>
-                  </div>
+                  <h2
+                    className="text-[8rem] md:text-[12rem] lg:text-[16rem] font-semibold leading-none text-paper select-none"
+                    style={{ fontFamily: 'var(--font-serif)' }}
+                  >
+                    {feature.numeral}
+                  </h2>
                 </motion.div>
               ))}
-            </motion.div>
+            </div>
           </div>
 
-          <div className="flex items-center justify-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative w-full max-w-md aspect-square"
-            >
-              <div className="absolute inset-0 border border-electric-blue/20 rounded-full" />
-              <div className="absolute inset-8 border border-electric-blue/30 rounded-full" />
-              <div className="absolute inset-16 border border-electric-blue/40 rounded-full" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <p className="text-center text-off-white/60 text-lg font-mono">
-                  SECURE
-                  <br />
-                  <span className="text-electric-blue text-3xl font-bold">
-                    SCALABLE
-                  </span>
-                  <br />
-                  RELIABLE
-                </p>
-              </div>
-            </motion.div>
+          {/* Right: Scrolling Descriptions */}
+          <div className="relative h-full flex items-center py-8 md:py-12">
+            {features.map((feature, index) => (
+              <motion.div
+                key={index}
+                className="absolute inset-0 flex flex-col justify-center px-4 md:px-0 py-8 md:py-12"
+                style={{
+                  opacity: useTransform(scrollYProgress, (progress) => {
+                    const active = progress < 0.33 ? 0 : progress < 0.66 ? 1 : 2
+                    return active === index ? 1 : 0
+                  }),
+                  pointerEvents: useTransform(scrollYProgress, (progress) => {
+                    const active = progress < 0.33 ? 0 : progress < 0.66 ? 1 : 2
+                    return active === index ? 'auto' : 'none'
+                  }) as any,
+                }}
+              >
+                <div className="max-h-full space-y-6">
+                  <div>
+                    <h3
+                      className="text-3xl md:text-4xl lg:text-5xl font-semibold text-paper mb-2"
+                      style={{ fontFamily: 'var(--font-serif)' }}
+                    >
+                      {feature.title}
+                    </h3>
+                    <p
+                      className="text-highlight/80 text-xs md:text-sm lg:text-base tracking-wide"
+                      style={{ fontFamily: 'var(--font-mono)' }}
+                    >
+                      {feature.description}
+                    </p>
+                  </div>
+
+                  <p
+                    className="text-parchment/70 text-sm md:text-base lg:text-lg leading-relaxed"
+                    style={{ fontFamily: 'var(--font-mono)' }}
+                  >
+                    {feature.details}
+                  </p>
+
+                  {/* Mock Feature Video Placeholder */}
+                  <motion.div
+                    className="w-full aspect-video bg-charcoal-grey/50 rounded-lg border border-parchment/10 flex items-center justify-center"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <p
+                      className="text-parchment/30 text-xs tracking-wider"
+                      style={{ fontFamily: 'var(--font-mono)' }}
+                    >
+                      {m.techstack_placeholder()}
+                    </p>
+                  </motion.div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

@@ -13,10 +13,10 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
-    // Initialize Lenis with optimal configuration for luxury feel
+    // Initialize Lenis with slower, weightier configuration for Dark Academia feel
     lenisRef.current = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 1.6,
+      easing: (t) => 1 - Math.pow(1 - t, 3), // Cubic easeOut for weightier feel
       orientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1,

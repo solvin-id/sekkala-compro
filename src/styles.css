@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
 @import 'tailwindcss';
 
 @import 'tw-animate-css';
@@ -54,15 +56,20 @@ code {
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.871 0.006 286.286);
 
-  /* Dark Swiss Modernism Color Palette */
-  --bg-deep-charcoal: #0e0e0e;
-  --text-off-white: #f0f0f0;
-  --accent-electric-blue: #00d4ff;
-  --accent-signal-orange: #ff6b35;
-  --grid-line: rgba(240, 240, 240, 0.05);
+  /* Dark Academia / Digital Paper Palette */
+  --ink-black: #0a0a0a;
+  --paper-white: #f5f3ed;
+  --parchment-beige: #e8e4d8;
+  --charcoal-grey: #2a2a2a;
+  --highlight-yellow: #f4e04d;
+  --correction-red: #c62828;
+  --sepia-brown: #5a4a3a;
 
-  /* Typography */
-  --font-display: 'Inter', 'Helvetica Neue', -apple-system, sans-serif;
+  /* Typography System */
+  --font-serif: 'Instrument Serif', 'Baskerville', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+  --font-display: var(--font-serif);
+  --font-body: var(--font-mono);
 }
 
 .dark {
@@ -138,11 +145,14 @@ code {
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Dark Swiss Modernism Colors for Tailwind */
-  --color-charcoal: #0e0e0e;
-  --color-off-white: #f0f0f0;
-  --color-electric-blue: #00d4ff;
-  --color-signal-orange: #ff6b35;
+  /* Dark Academia Colors for Tailwind */
+  --color-ink: var(--ink-black);
+  --color-paper: var(--paper-white);
+  --color-parchment: var(--parchment-beige);
+  --color-charcoal-grey: var(--charcoal-grey);
+  --color-highlight: var(--highlight-yellow);
+  --color-correction: var(--correction-red);
+  --color-sepia: var(--sepia-brown);
 }
 
 @layer base {

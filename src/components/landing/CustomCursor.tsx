@@ -68,7 +68,7 @@ export function CustomCursor() {
     <>
       {/* Inner dot */}
       <motion.div
-        className="custom-cursor fixed rounded-full bg-off-white"
+        className="custom-cursor fixed rounded-full bg-paper"
         style={{
           left: cursorXSpring,
           top: cursorYSpring,
@@ -82,7 +82,7 @@ export function CustomCursor() {
 
       {/* Outer ring */}
       <motion.div
-        className="custom-cursor fixed rounded-full border-2 border-off-white"
+        className="custom-cursor fixed rounded-full border-2 border-highlight opacity-40"
         style={{
           left: cursorXSpring,
           top: cursorYSpring,

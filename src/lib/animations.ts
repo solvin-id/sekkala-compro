@@ -1,10 +1,10 @@
 /**
  * Centralized Framer Motion animation variants library
- * for the Dark Swiss Modernism landing page
+ * for the Dark Academia / Digital Paper landing page
  */
 
-// Smooth easing curve for Swiss design aesthetic
-export const swissEase = [0.65, 0, 0.35, 1] as const
+// Softer, weightier easing curve for Dark Academia aesthetic
+export const academiaEase = [0.25, 0.46, 0.45, 0.94] as const
 
 // Fade in from bottom with slide up
 export const fadeInUp = {
@@ -12,7 +12,7 @@ export const fadeInUp = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: swissEase },
+    transition: { duration: 1.2, ease: academiaEase },
   },
 }
 
@@ -21,7 +21,7 @@ export const staggerContainer = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.15,
     },
   },
 }
@@ -32,7 +32,7 @@ export const scaleIn = {
   visible: {
     scale: 1,
     opacity: 1,
-    transition: { duration: 0.5, ease: 'easeOut' },
+    transition: { duration: 0.9, ease: 'easeOut' },
   },
 }
 
@@ -42,7 +42,7 @@ export const slideInFromLeft = {
   visible: {
     x: 0,
     opacity: 1,
-    transition: { duration: 0.7, ease: swissEase },
+    transition: { duration: 1.2, ease: academiaEase },
   },
 }
 
@@ -52,7 +52,7 @@ export const slideInFromRight = {
   visible: {
     x: 0,
     opacity: 1,
-    transition: { duration: 0.7, ease: swissEase },
+    transition: { duration: 1.2, ease: academiaEase },
   },
 }
 
@@ -63,9 +63,9 @@ export const heroTextVariants = {
     y: 0,
     opacity: 1,
     transition: {
-      delay: i * 0.1,
-      duration: 0.8,
-      ease: swissEase,
+      delay: i * 0.15,
+      duration: 1.2,
+      ease: academiaEase,
     },
   }),
 }
@@ -74,13 +74,13 @@ export const heroTextVariants = {
 export const featureCardHover = {
   rest: {
     scale: 1,
-    borderColor: 'rgba(240, 240, 240, 0.1)',
+    borderColor: 'rgba(232, 228, 216, 0.2)',
   },
   hover: {
     scale: 1.02,
-    borderColor: 'rgba(0, 212, 255, 0.5)',
+    borderColor: 'rgba(244, 224, 77, 0.4)',
     transition: {
-      duration: 0.3,
+      duration: 0.6,
       ease: 'easeOut',
     },
   },
@@ -106,8 +106,8 @@ export const curtainReveal = {
   visible: {
     y: 0,
     transition: {
-      duration: 1.2,
-      ease: swissEase,
+      duration: 1.8,
+      ease: academiaEase,
     },
   },
 }

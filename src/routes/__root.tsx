@@ -1,18 +1,14 @@
-import {
-  HeadContent,
-  Scripts,
-  createRootRoute,
-  redirect,
-} from '@tanstack/react-router'
+import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import Header from '../components/Header'
 import { SmoothScrollProvider } from '../components/providers/SmoothScrollProvider'
-import { GridOverlay } from '../components/landing/GridOverlay'
+import { PaperGrainOverlay } from '../components/landing/PaperGrainOverlay'
 import { CustomCursor } from '../components/landing/CustomCursor'
 
-import { getLocale, shouldRedirect } from '@/paraglide/runtime'
+import { getLocale } from '@/paraglide/runtime'
+import * as m from '@/paraglide/messages'
 
 import appCss from '../styles.css?url'
 
@@ -35,12 +31,11 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Sekkala - Precision Exam System',
+        title: m.meta_title(),
       },
       {
         name: 'description',
-        content:
-          'Revolutionizing educational assessment with cryptographic security and real-time analytics.',
+        content: m.meta_description(),
       },
     ],
     links: [
@@ -60,9 +55,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="bg-charcoal text-off-white">
+      <body className="bg-ink text-paper">
         <SmoothScrollProvider>
-          <GridOverlay />
+          <PaperGrainOverlay />
           <CustomCursor />
           <Header />
           {children}
