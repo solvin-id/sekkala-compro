@@ -4,6 +4,8 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import Header from '../components/Header'
 import { SmoothScrollProvider } from '../components/providers/SmoothScrollProvider'
+import { ThemeProvider } from '../components/providers/ThemeProvider'
+import { ThemeSwitcher } from '../components/ThemeSwitcher'
 import { PaperGrainOverlay } from '../components/landing/PaperGrainOverlay'
 import { CustomCursor } from '../components/landing/CustomCursor'
 
@@ -55,26 +57,29 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="bg-ink text-paper">
-        <SmoothScrollProvider>
-          <PaperGrainOverlay />
-          <CustomCursor />
-          <Header />
-          {children}
-          {import.meta.env.DEV && (
-            <TanStackDevtools
-              config={{
-                position: 'bottom-right',
-              }}
-              plugins={[
-                {
-                  name: 'Tanstack Router',
-                  render: <TanStackRouterDevtoolsPanel />,
-                },
-              ]}
-            />
-          )}
-        </SmoothScrollProvider>
+      <body className="bg-paper text-ink dark:bg-ink dark:text-paper">
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            <PaperGrainOverlay />
+            <CustomCursor />
+            <Header />
+            <ThemeSwitcher />
+            {children}
+            {import.meta.env.DEV && (
+              <TanStackDevtools
+                config={{
+                  position: 'bottom-right',
+                }}
+                plugins={[
+                  {
+                    name: 'Tanstack Router',
+                    render: <TanStackRouterDevtoolsPanel />,
+                  },
+                ]}
+              />
+            )}
+          </SmoothScrollProvider>
+        </ThemeProvider>
         <Scripts />
       </body>
     </html>

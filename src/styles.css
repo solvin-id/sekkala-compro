@@ -4,7 +4,7 @@
 
 @import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (.dark &);
 
 body {
   @apply m-0;
@@ -21,12 +21,30 @@ code {
     source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
+/* Dark Academia / Digital Paper Palette - Base Colors */
 :root {
-  --background: oklch(1 0 0);
+  --ink-black: #0a0a0a;
+  --paper-white: #f5f3ed;
+  --parchment-beige: #e8e4d8;
+  --charcoal-grey: #2a2a2a;
+  --highlight-yellow: #f4e04d;
+  --correction-red: #c62828;
+  --sepia-brown: #5a4a3a;
+
+  /* Typography System */
+  --font-serif: 'Instrument Serif', 'Baskerville', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+  --font-display: var(--font-serif);
+  --font-body: var(--font-mono);
+}
+
+/* Light Theme (Default) */
+:root {
+  --background: oklch(0.97 0.01 75);
   --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
+  --card: oklch(0.97 0.01 75);
   --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
+  --popover: oklch(0.97 0.01 75);
   --popover-foreground: oklch(0.141 0.005 285.823);
   --primary: oklch(0.21 0.006 285.885);
   --primary-foreground: oklch(0.985 0 0);
@@ -55,23 +73,9 @@ code {
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.871 0.006 286.286);
-
-  /* Dark Academia / Digital Paper Palette */
-  --ink-black: #0a0a0a;
-  --paper-white: #f5f3ed;
-  --parchment-beige: #e8e4d8;
-  --charcoal-grey: #2a2a2a;
-  --highlight-yellow: #f4e04d;
-  --correction-red: #c62828;
-  --sepia-brown: #5a4a3a;
-
-  /* Typography System */
-  --font-serif: 'Instrument Serif', 'Baskerville', 'Georgia', serif;
-  --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
-  --font-display: var(--font-serif);
-  --font-body: var(--font-mono);
 }
 
+/* Dark Theme */
 .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
@@ -157,7 +161,7 @@ code {
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/50 transition-colors duration-300;
   }
   body {
     @apply bg-background text-foreground;

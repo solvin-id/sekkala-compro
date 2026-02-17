@@ -68,7 +68,7 @@ export function CustomCursor() {
     <>
       {/* Inner dot */}
       <motion.div
-        className="custom-cursor fixed rounded-full bg-paper"
+        className="custom-cursor fixed rounded-full bg-ink dark:bg-paper"
         style={{
           left: cursorXSpring,
           top: cursorYSpring,
